@@ -1,0 +1,13 @@
+[
+  { "id": "oboe",
+    "ceiling": {
+      "upstreams": ["vercel", "openrouter", "groq", "inception", "anthropic-direct"],
+      "models": ["*"],
+      "kinds": ["language", "embedding", "image", "speech", "transcription"],
+      "tenants": ["oboe:*"],
+      "inlinePolicies": true } },
+  { "id": "market",
+    "ceiling": { "upstreams": ["vercel", "openrouter"], "models": ["*"], "tenants": ["market:*"], "inlinePolicies": false } },
+  { "id": "internal",
+    "ceiling": { "upstreams": ["*"], "models": ["*"], "tenants": ["internal:*"], "inlinePolicies": true } }
+]

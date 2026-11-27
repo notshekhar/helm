@@ -1,0 +1,26 @@
+.signin {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+}
+
+.signin-box {
+    width: min(360px, 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+.signin-box h1 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.signin-box > p {
+    margin: 0 0 18px;
+}
+
+.signin-box > .btn {
+    height: 32px;
+    margin-top: 4px;
+}

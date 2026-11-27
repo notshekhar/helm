@@ -1,0 +1,27 @@
+{
+    "name": "@helm/client",
+    "version": "0.1.0",
+    "description": "AI SDK provider for helm, our internal model router",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "files": ["src"],
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "test": "tsc --noEmit && bun test"
+    },
+    "peerDependencies": {
+        "@ai-sdk/provider": "^3.0.8",
+        "@ai-sdk/provider-utils": "^4.0.23"
+    },
+    "devDependencies": {
+        "@ai-sdk/provider": "3.0.8",
+        "@ai-sdk/provider-utils": "4.0.23",
+        "@types/bun": "1.3.12",
+        "ai": "6.0.158",
+        "openai": "5.23.2",
+        "typescript": "5.9.3"
+    }
+}

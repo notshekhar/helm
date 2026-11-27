@@ -1,0 +1,1 @@
+{"b":1,"a":[1.5,1e21,0.1,100,2.5e-7],"é":"accent","😀":"above U+FFFF","￿":"below it","z":"<html> &   line sep \u0001 \"quoted\"","nested":{"y":null,"x":true,"":"empty key"}}

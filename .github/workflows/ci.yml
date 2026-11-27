@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: helm
+          POSTGRES_PASSWORD: helm
+          POSTGRES_DB: helm_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U helm" --health-interval 2s --health-timeout 2s --health-retries 20
+    env:
+      CGO_ENABLED: "0"
+      # A throwaway database the store tests wipe; never a real one.
+      HELM_TEST_DATABASE_URL: postgres://helm:helm@localhost:5432/helm_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: go test ./...
+      - name: docker image builds
+        run: docker build -t helm:ci .

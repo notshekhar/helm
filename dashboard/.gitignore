@@ -1,0 +1,3 @@
+node_modules/
+# the build; scripts/embed.ts copies it to internal/dashboard/dist, which is committed
+dist/

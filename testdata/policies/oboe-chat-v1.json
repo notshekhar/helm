@@ -1,0 +1,9 @@
+{
+  "name": "oboe-chat",
+  "description": "v1, for the switch-over: every chat stays on the backend oboe used before helm. oboe sends route.only = [that backend]; no fallback yet.",
+  "models": ["*"],
+  "rules": [
+    { "name": "as-before", "match": {}, "strategy": "priority", "retry": { "maxAttempts": 1 } }
+  ],
+  "defaults": { "narrowing": true }
+}

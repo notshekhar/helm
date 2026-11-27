@@ -1,0 +1,21 @@
+event: stream-start
+data: {"type":"stream-start"}
+
+event: response-metadata
+data: {"type":"response-metadata","id":"r1","modelId":"vendor/m","timestamp":"1970-01-01T00:00:01Z"}
+
+event: text-start
+data: {"type":"text-start","id":"0"}
+
+event: text-delta
+data: {"type":"text-delta","id":"0","delta":"Hel"}
+
+event: text-delta
+data: {"type":"text-delta","id":"0","delta":"lo"}
+
+event: text-end
+data: {"type":"text-end","id":"0"}
+
+event: finish
+data: {"type":"finish","finishReason":{"unified":"stop","raw":"stop"},"usage":{"inputTokens":{"total":1000,"noCache":200,"cacheRead":800},"outputTokens":{"total":500},"raw":{"cached_tokens":null,"completion_tokens":500,"completion_tokens_details":null,"num_cached_tokens":null,"prompt_cache_hit_tokens":null,"prompt_tokens":1000,"prompt_tokens_details":{"cache_write_tokens":0,"cached_tokens":800},"total_tokens":0}}}
+

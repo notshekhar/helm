@@ -1,0 +1,14 @@
+[
+  { "id": "openrouter", "adapter": "openaicompat", "baseURL": "https://openrouter.ai/api/v1",
+    "credential": "env:OPENROUTER_API_KEY", "catalogKey": "openrouter",
+    "options": { "reasoning": "openrouter", "reportCost": true } },
+  { "id": "vercel", "adapter": "openaicompat", "baseURL": "https://ai-gateway.vercel.sh/v1",
+    "credential": "env:AI_GATEWAY_API_KEY", "catalogKey": "vercel",
+    "options": { "reasoning": "none" } },
+  { "id": "groq", "adapter": "openaicompat", "baseURL": "https://api.groq.com/openai/v1",
+    "credential": "env:GROQ_API_KEY", "catalogKey": "groq",
+    "options": { "reasoning": "effort" } },
+  { "id": "inception", "adapter": "openaicompat", "baseURL": "https://api.inceptionlabs.ai/v1",
+    "credential": "env:INCEPTION_API_KEY", "catalogKey": "inception",
+    "options": { "reasoning": "none" } }
+]

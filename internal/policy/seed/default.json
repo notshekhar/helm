@@ -1,0 +1,8 @@
+{
+  "name": "default",
+  "description": "Every model the caller may use, its endpoints in catalog order, failover on upstream trouble.",
+  "models": ["*"],
+  "rules": [
+    { "name": "everything", "match": {}, "strategy": "priority", "sticky": "conversation" }
+  ]
+}

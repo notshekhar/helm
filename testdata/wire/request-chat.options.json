@@ -1,0 +1,34 @@
+{
+  "//": "AI SDK call options that must become request-chat.json. {\"$bytes\": base64} is a Uint8Array and {\"$url\": href} a URL; JSON has neither.",
+  "model": "anthropic/claude-sonnet-4-5",
+  "options": {
+    "prompt": [
+      { "role": "system", "content": "You are oboe." },
+      { "role": "user", "content": [
+        { "type": "text", "text": "what's in this picture?" },
+        { "type": "file", "mediaType": "image/png", "data": { "$bytes": "iVBORw0KGgo=" } },
+        { "type": "file", "mediaType": "application/pdf", "data": { "$url": "https://example.com/a.pdf" } }
+      ] },
+      { "role": "assistant", "content": [
+        { "type": "reasoning", "text": "look closer", "providerOptions": { "anthropic": { "signature": "sig" } } },
+        { "type": "tool-call", "toolCallId": "c1", "toolName": "search", "input": { "q": "cats" } }
+      ] },
+      { "role": "tool", "content": [
+        { "type": "tool-result", "toolCallId": "c1", "toolName": "search",
+          "output": { "type": "json", "value": { "results": [] } } }
+      ] }
+    ],
+    "tools": [
+      { "type": "function", "name": "search", "description": "web search",
+        "inputSchema": { "type": "object", "properties": { "q": { "type": ["string", "null"] } }, "required": ["q"] },
+        "inputExamples": [{ "input": { "q": "dogs" } }] }
+    ],
+    "toolChoice": { "type": "auto" },
+    "maxOutputTokens": 8192,
+    "temperature": 0,
+    "providerOptions": {
+      "helm": { "reasoning": { "effort": "medium" } },
+      "openrouter": { "usage": { "include": true } }
+    }
+  }
+}

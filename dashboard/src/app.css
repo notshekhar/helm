@@ -1,0 +1,100 @@
+.shell {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    min-height: 100%;
+}
+
+.nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 14px 10px;
+    border-right: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.nav-brand {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 2px 8px 14px;
+    letter-spacing: 0.02em;
+}
+
+.nav-link {
+    padding: 5px 8px;
+    border-radius: 2px;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: background 160ms var(--ease);
+}
+
+.nav-link:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.nav-current {
+    background: var(--raised);
+    color: var(--text);
+}
+
+.nav-foot {
+    margin-top: auto;
+    padding: 10px 8px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+}
+
+.nav-who {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-signout {
+    margin-top: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-3);
+    cursor: pointer;
+}
+
+.nav-signout:hover {
+    color: var(--text);
+}
+
+.main {
+    min-width: 0;
+}
+
+@media (max-width: 760px) {
+    .shell {
+        grid-template-columns: 1fr;
+    }
+
+    .nav {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-foot {
+        margin: 0 0 0 auto;
+        border: 0;
+        padding: 0;
+    }
+}
+
+/* Recovery codes, shown once when 2FA is turned on. */
+.codes {
+    columns: 2;
+    margin: 8px 0 0;
+    padding-left: 18px;
+}

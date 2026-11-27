@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "model": "anthropic/claude-sonnet-4-5",
+  "prompt": [
+    { "role": "system", "content": "You are oboe." },
+    { "role": "user", "content": [
+      { "type": "text", "text": "what's in this picture?" },
+      { "type": "file", "mediaType": "image/png", "data": { "base64": "iVBORw0KGgo=" } },
+      { "type": "file", "mediaType": "application/pdf", "data": { "url": "https://example.com/a.pdf" } }
+    ] },
+    { "role": "assistant", "content": [
+      { "type": "reasoning", "text": "look closer", "providerOptions": { "anthropic": { "signature": "sig" } } },
+      { "type": "tool-call", "toolCallId": "c1", "toolName": "search", "input": { "q": "cats" } }
+    ] },
+    { "role": "tool", "content": [
+      { "type": "tool-result", "toolCallId": "c1", "toolName": "search",
+        "output": { "type": "json", "value": { "results": [] } } }
+    ] }
+  ],
+  "tools": [
+    { "type": "function", "name": "search", "description": "web search",
+      "inputSchema": { "type": "object", "properties": { "q": { "type": ["string", "null"] } }, "required": ["q"] } }
+  ],
+  "toolChoice": { "type": "auto" },
+  "maxOutputTokens": 8192,
+  "temperature": 0,
+  "reasoning": { "effort": "medium" },
+  "providerOptions": { "openrouter": { "usage": { "include": true } } }
+}
